@@ -1,21 +1,27 @@
 import { useState, useEffect } from "react";
 
 import productsApi from "apis/products";
-import { Typography, Spinner } from "neetoui";
+import { Header, PageNotFound, PageLoader } from "components/commons";
+import { Typography } from "neetoui";
 import { append, isNotNil } from "ramda";
+import { useParams } from "react-router-dom";
 
 import Carousel from "./Carousel";
 
 const Product = () => {
   const [product, setProduct] = useState({});
   const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  const { slug } = useParams();
 
   const fetchProduct = async () => {
     try {
-      const responce = await productsApi.show();
+      const responce = await productsApi.show(slug);
       setProduct(responce);
     } catch (error) {
-      console.log("An error occurred during fetching the product.", error);
+      setIsError(true);
+      console.log(error);
     } finally {
       setIsLoading(false);
     }
@@ -25,12 +31,10 @@ const Product = () => {
     fetchProduct();
   }, []);
 
+  if (isError) return <PageNotFound />;
+
   if (isLoading) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Spinner />
-      </div>
-    );
+    return <PageLoader />;
   }
 
   const { name, description, mrp, offerPrice, imageUrls, imageUrl } = product;
@@ -39,9 +43,10 @@ const Product = () => {
 
   return (
     <div className="px-6 pb-6">
-      <div>
-        <Typography className="py-2 text-4xl font-semibold">{name}</Typography>
-        <hr className="border-2 border-black" />
+      <div className="m-2">
+        <div className="flex items-center">
+          <Header title={name} />
+        </div>
       </div>
       <div className="mt-6 flex gap-4">
         <div className="w-2/5">
@@ -53,9 +58,9 @@ const Product = () => {
         </div>
         <div className="w-3/5 space-y-4">
           <Typography>{description}</Typography>
-          <Typography>MRP: {mrp}</Typography>
+          <Typography>MRP: ${mrp}</Typography>
           <Typography className="font-semibold">
-            Offer price: {offerPrice}
+            Offer price: ${offerPrice}
           </Typography>
           <Typography className="font-semibold text-green-600">
             {discountPercentage}% off
