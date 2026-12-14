@@ -1,5 +1,6 @@
 import { LeftArrow } from "neetoicons";
 import { Typography } from "neetoui";
+import { keys } from "ramda";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
 // import CartItemsContext from "src/contexts/CartItemsContext"; for using context;
@@ -9,7 +10,9 @@ const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
   const history = useHistory();
   // const [cartItems] = useContext(CartItemsContext); Using context
   // const {cartItems} = useCartItemsStore(); for using zustand store
-  const cartItemsCount = useCartItemsStore(store => store.cartItems.length);
+  const cartItemsCount = useCartItemsStore(
+    store => keys(store.cartItems).length
+  );
 
   return (
     <div className="m-2 w-full">
