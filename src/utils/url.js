@@ -7,7 +7,7 @@ export const buildUrl = (route, params) => {
   toPairs(params).forEach(([key, value]) => {
     if (route.includes(`${key}`)) {
       placeHolders.push(key);
-      route = route.replace(`${key}`, encodeURIComponent(value));
+      route = route.replace(`:${key}`, encodeURIComponent(value));
     }
   });
 
