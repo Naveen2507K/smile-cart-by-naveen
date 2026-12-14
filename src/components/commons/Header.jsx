@@ -1,19 +1,19 @@
-import { useContext } from "react";
-
 import { LeftArrow } from "neetoicons";
 import { Typography } from "neetoui";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
-import CartItemsContext from "src/contexts/CartItemsContext";
+// import CartItemsContext from "src/contexts/CartItemsContext"; for using context;
+import useCartItemsStore from "stores/useCartItemsStore";
 
 const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
   const history = useHistory();
-  const [cartItems] = useContext(CartItemsContext);
-  const cartItemsCount = cartItems.length;
+  // const [cartItems] = useContext(CartItemsContext); Using context
+  // const {cartItems} = useCartItemsStore(); for using zustand store
+  const cartItemsCount = useCartItemsStore(store => store.cartItems.length);
 
   return (
-    <div className="m-2">
-      <div className="mx-6 mb-2 mt-6 flex items-end justify-between">
+    <div className="m-2 w-full">
+      <div className="mx-2 mb-2 mt-6 flex justify-between">
         <div className="flex items-center">
           {shouldShowBackButton && (
             <LeftArrow
