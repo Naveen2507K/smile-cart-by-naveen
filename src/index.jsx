@@ -1,4 +1,5 @@
 import React from "react";
+import "./common/i18n";
 
 import intializeAxios from "apis/axios";
 import ReactDOM from "react-dom/client";

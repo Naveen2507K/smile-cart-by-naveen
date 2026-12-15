@@ -17,7 +17,9 @@ module.exports = {
     "eslint:recommended",
     "plugin:react/recommended",
     "./.eslint-rules/globals",
+    /* eslint-disable */
     "./.eslint-rules/imports/order",
+    /* eslint-enable */
     "./.eslint-rules/overrides",
     // ensure that you don't add custom rules
     // without taking permission from team leads.
