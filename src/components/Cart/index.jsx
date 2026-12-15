@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
 
 import productsApi from "apis/products";
+import { PageLoader } from "components/commons";
 import Header from "components/commons/Header";
 import ProductCard from "components/commons/ProductCard";
-import useCartItemsStore from "stores/useCartItemsStore";
-import { PageLoader } from "components/commons";
-import PriceCard from "./PriceCard";
-
-import { isEmpty, keys } from "ramda";
-import { NoData } from "neetoui";
-import { cartTotalOf } from "components/utils";
 import { MRP, OFFER_PRICE } from "components/constants";
+import { cartTotalOf } from "components/utils";
+import { NoData, Toastr } from "neetoui";
+import { isEmpty, keys } from "ramda";
+import useCartItemsStore from "stores/useCartItemsStore";
+
+import PriceCard from "./PriceCard";
 
 const Cart = () => {
   const [products, setProducts] = useState([]);
@@ -55,6 +55,7 @@ const Cart = () => {
   if (isLoading) return <PageLoader />;
 
   if (isEmpty(products)) {
+    Toastr.info("Your cart is empty!");
     return (
       <>
         <Header title="My Cart" />

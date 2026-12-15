@@ -8,7 +8,6 @@ import { append, isNotNil } from "ramda";
 import { useParams } from "react-router-dom";
 import routes from "routes";
 import Carousel from "./Carousel";
-import { Toastr } from "neetoui";
 import useSelectedQuantity from "hooks/useSelectedQuantity";
 
 const Product = () => {

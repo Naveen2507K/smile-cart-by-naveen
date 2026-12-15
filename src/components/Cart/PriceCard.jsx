@@ -47,4 +47,5 @@ const PriceCard = ({ totalMrp, totalOfferPrice }) => {
     </div>
   );
 };
+
 export default PriceCard;
