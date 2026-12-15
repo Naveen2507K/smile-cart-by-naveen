@@ -8,6 +8,7 @@ import { MRP, OFFER_PRICE } from "components/constants";
 import { cartTotalOf } from "components/utils";
 import { NoData, Toastr } from "neetoui";
 import { isEmpty, keys } from "ramda";
+import { useTranslation } from "react-i18next";
 import useCartItemsStore from "stores/useCartItemsStore";
 
 import PriceCard from "./PriceCard";
@@ -16,8 +17,10 @@ const Cart = () => {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const { cartItems, setSelectedQuantity } = useCartItemsStore().pick();
+  const { cartItems, setSelectedQuantity } = useCartItemsStore();
   const slugs = keys(cartItems);
+
+  const { t } = useTranslation();
 
   const totalMrp = cartTotalOf(products, MRP);
   const totalOfferPrice = cartTotalOf(products, OFFER_PRICE);
@@ -35,14 +38,13 @@ const Cart = () => {
 
         setSelectedQuantity(slug, availableQuantity);
         if (availableQuantity === 0) {
-          Toastr.error(
-            `${name} is no longer available and has been removed from cart`,
-            { autoClose: 2000 }
-          );
+          Toastr.error(t("error.removedFromCart", { name }), {
+            autoClose: 2000,
+          });
         }
       });
     } catch (error) {
-      console.log("An error occurred:", error);
+      console.log(t("error.genericError", { error }));
     } finally {
       setIsLoading(false);
     }
@@ -55,13 +57,11 @@ const Cart = () => {
   if (isLoading) return <PageLoader />;
 
   if (isEmpty(products)) {
-    Toastr.info("Your cart is empty!");
-
     return (
       <>
-        <Header title="My Cart" />
+        <Header title={t("cart.title")} />
         <div className="flex h-screen items-center justify-center">
-          <NoData title="Your cart is empty!" />
+          <NoData title={t("cart.empty")} />
         </div>
       </>
     );
@@ -69,7 +69,7 @@ const Cart = () => {
 
   return (
     <>
-      <Header title="My Cart" />
+      <Header title={t("cart.title")} />
       <div className="mt-10 flex justify-center space-x-10">
         <div className="w-1/3 space-y-5">
           {products.map(product => (
