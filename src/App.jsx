@@ -4,6 +4,7 @@ import routes from "routes";
 
 import Product from "./components/Product";
 import ProductList from "./components/ProductList";
+import Cart from "components/Cart";
 // import CartItemsContext from "./contexts/CartItemsContext"; requires for context
 
 const App = () => (
@@ -20,6 +21,7 @@ const App = () => (
       </NavLink>
     </div>
     <Switch>
+      <Route exact component={Cart} path={routes.cart} />
       <Route exact component={ProductList} path={routes.products.index} />
       <Route exact component={Product} path={routes.products.show} />
       <Redirect exact from={routes.root} to={routes.products.index} />
