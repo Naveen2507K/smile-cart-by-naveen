@@ -1,7 +1,9 @@
 import { QUERY_KEYS } from "constants/query";
 
 import productsApi from "apis/products";
-import { useQuery } from "react-query";
+import { existsById } from "neetocist";
+import { prop } from "ramda";
+import { useQueries, useQuery } from "react-query";
 
 export const useShowProduct = slug =>
   useQuery({
@@ -15,3 +17,17 @@ export const useFetchProducts = params =>
     queryFn: () => productsApi.fetch(params),
     keepPreviousData: true,
   });
+
+export const useFetchCartProducts = slugs => {
+  const responses = useQueries(
+    slugs.map(slug => ({
+      queryKey: [QUERY_KEYS.PRODUCTS, slug],
+      queryFn: () => productsApi.show(slug),
+    }))
+  );
+
+  const data = responses.map(prop("data")).filter(Boolean);
+  const isLoading = existsById({ isLoading: true }, responses);
+
+  return { data, isLoading };
+};
