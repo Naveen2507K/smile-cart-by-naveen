@@ -1,39 +1,31 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import productsApi from "apis/products";
 import { Header, PageLoader } from "components/commons";
+import { DEFAULT_PAGE_INDEX, DEFAULT_PAGE_SIZE } from "components/constants";
+import { useFetchProducts } from "hooks/reactQuery/useProductsApi";
 import useDebounce from "hooks/useDebounce";
 import { Search } from "neetoicons";
-import { Input, NoData } from "neetoui";
+import { Input, NoData, Pagination } from "neetoui";
 import { isEmpty } from "ramda";
 import { useTranslation } from "react-i18next";
 
 import ProductListItem from "./ProductListItem";
 
 const ProductList = () => {
-  const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState([]);
   const [searchKey, setSearchKey] = useState("");
   const debouncedSearchKey = useDebounce(searchKey);
+  const [currentPage, setCurrentPage] = useState(DEFAULT_PAGE_INDEX);
+  const productsParams = {
+    searchTerm: debouncedSearchKey,
+    page: currentPage,
+    pageSize: DEFAULT_PAGE_SIZE,
+  };
 
   const { t } = useTranslation();
 
-  const fetchProducts = async () => {
-    try {
-      const { products } = await productsApi.fetch({
-        searchTerm: debouncedSearchKey,
-      });
-      setProducts(products);
-    } catch (error) {
-      console.log(t("error.genericError", { error }));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchProducts();
-  }, [debouncedSearchKey]);
+  const { data: { products = [], totalProductsCount } = {}, isLoading } =
+    useFetchProducts(productsParams);
+  console.log(products);
 
   if (isLoading) {
     return <PageLoader />;
@@ -51,7 +43,10 @@ const ProductList = () => {
               prefix={<Search />}
               type="search"
               value={searchKey}
-              onChange={e => setSearchKey(e.target.value)}
+              onChange={e => {
+                setSearchKey(e.target.value);
+                setCurrentPage(DEFAULT_PAGE_INDEX);
+              }}
             />
           }
         />
@@ -65,6 +60,14 @@ const ProductList = () => {
           ))}
         </div>
       )}
+      <div className="mb-5 self-end ">
+        <Pagination
+          count={totalProductsCount}
+          navigate={page => setCurrentPage(page)}
+          pageNo={currentPage || DEFAULT_PAGE_INDEX}
+          pageSize={DEFAULT_PAGE_SIZE}
+        />
+      </div>
     </div>
   );
 };

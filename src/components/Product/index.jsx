@@ -1,8 +1,6 @@
-import { useState, useEffect } from "react";
-
-import productsApi from "apis/products";
 import { Header, PageNotFound, PageLoader } from "components/commons";
 import AddToCart from "components/commons/AddToCart";
+import { useShowProduct } from "hooks/reactQuery/useProductsApi";
 import useSelectedQuantity from "hooks/useSelectedQuantity";
 import { Typography, Button } from "neetoui";
 import { append, isNotNil } from "ramda";
@@ -13,31 +11,11 @@ import routes from "routes";
 import Carousel from "./Carousel";
 
 const Product = () => {
-  const [product, setProduct] = useState({});
-  const [isLoading, setIsLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
-
-  const { t } = useTranslation();
-
   const { slug } = useParams();
-
+  const { t } = useTranslation();
   const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
 
-  const fetchProduct = async () => {
-    try {
-      const responce = await productsApi.show(slug);
-      setProduct(responce);
-    } catch (error) {
-      setIsError(true);
-      console.log(t("error.genericError", { error }));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchProduct();
-  }, []);
+  const { data: product = {}, isLoading, isError } = useShowProduct(slug);
 
   if (isError) return <PageNotFound />;
 
