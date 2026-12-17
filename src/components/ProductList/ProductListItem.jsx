@@ -1,4 +1,4 @@
-import React from "react";
+import { memo } from "react";
 
 import AddToCart from "components/commons/AddToCart";
 import { Typography } from "neetoui";
@@ -26,4 +26,4 @@ const ProductListItem = ({
   </Link>
 );
 
-export default ProductListItem;
+export default memo(ProductListItem);
