@@ -7,12 +7,6 @@ const Carousel = ({ imageUrls, title }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const timerRef = useRef(null);
 
-  useEffect(() => {
-    timerRef.current = setInterval(handleNext, 3000);
-
-    return () => clearInterval(timerRef.current);
-  }, []);
-
   const resetTimer = () => {
     clearInterval(timerRef.current);
     timerRef.current = setInterval(handleNext, 3000);
@@ -27,6 +21,12 @@ const Carousel = ({ imageUrls, title }) => {
 
   const handleNext = () =>
     setCurrentIndex(prevIndex => (prevIndex + 1) % imageUrls.length);
+
+  useEffect(() => {
+    timerRef.current = setInterval(handleNext, 3000);
+
+    return () => clearInterval(timerRef.current);
+  }, [handleNext]);
 
   return (
     <div className="flex flex-col items-center">
