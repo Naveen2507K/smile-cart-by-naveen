@@ -1,8 +1,8 @@
 import { LeftArrow } from "neetoicons";
 import { Typography } from "neetoui";
 import { keys } from "ramda";
-import { Link, useHistory } from "react-router-dom";
 import { AiOutlineShoppingCart } from "react-icons/ai";
+import { Link, useHistory } from "react-router-dom";
 import routes from "routes";
 // import CartItemsContext from "src/contexts/CartItemsContext"; for using context;
 import useCartItemsStore from "stores/useCartItemsStore";
